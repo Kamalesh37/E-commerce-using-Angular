@@ -18,11 +18,15 @@ Route::get('/laptops', [ProductController::class, 'laptops']);
 Route::get('/mobiles', [ProductController::class, 'mobiles']);
 Route::get('/televisions', [ProductController::class, 'televisions']);
 Route::get('/env-test', function () {
-    return [
-        'host' => env('DB_HOST'),
-        'database' => env('DB_DATABASE'),
-        'user' => env('DB_USERNAME'),
-    ];
+    return response()->json([
+        'env_DB_HOST' => env('DB_HOST'),
+        'env_DB_PORT' => env('DB_PORT'),
+        'env_DB_DATABASE' => env('DB_DATABASE'),
+
+        'config_DB_HOST' => config('database.connections.pgsql.host'),
+        'config_DB_PORT' => config('database.connections.pgsql.port'),
+        'config_DB_DATABASE' => config('database.connections.pgsql.database'),
+    ]);
 });
 
 // Protected Auth routes
