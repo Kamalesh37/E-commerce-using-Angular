@@ -9,6 +9,10 @@ class ProductSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::table('products')->count() > 0) {
+            return;
+        }
+
         $laptops = [
             ['name' => 'HP Omen',               'brand' => 'HP',     'short_des' => 'Omen',             'price' => 87800,  'actual_price' => 90000,  'discount' => '10% off', 'image' => '/assets/Hp.jpg'],
             ['name' => 'ASUS ROG',               'brand' => 'ASUS',   'short_des' => 'ROG',              'price' => 88000,  'actual_price' => 100000, 'discount' => '20% off', 'image' => '/assets/asus.jpg'],
