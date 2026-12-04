@@ -17,6 +17,13 @@ Route::get('/products/{id}', [ProductController::class, 'show']);
 Route::get('/laptops', [ProductController::class, 'laptops']);
 Route::get('/mobiles', [ProductController::class, 'mobiles']);
 Route::get('/televisions', [ProductController::class, 'televisions']);
+Route::get('/env-test', function () {
+    return [
+        'host' => env('DB_HOST'),
+        'database' => env('DB_DATABASE'),
+        'user' => env('DB_USERNAME'),
+    ];
+});
 
 // Protected Auth routes
 Route::middleware('auth:sanctum')->group(function () {
